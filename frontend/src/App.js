@@ -6,10 +6,53 @@ import axios from "axios";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+const ORIGINAL_SONG = {
+  title: "Faith Like a Mustard Seed",
+  style: "Contemporary Worship",
+  verse_reference: "Luke 17:5-6",
+  lyrics: `TITLE: Faith Like a Mustard Seed
+
+VERSE 1: Faith Is Not About Feeling Adequate
+Don't let feelings question the scarce of your faith,
+Faith's power is not based on your sureness;
+Nor rests on your spiritual feelings.
+
+CHORUS:
+Just be humble He will see you through
+Tho' mind-modest, unworthy you
+Just be humble He will see you through
+Be his vessel of grace, He'll see you through
+
+VERSE 2:
+Don't feel spiritually small,
+God can work through your humble call
+If you have a willing heart.
+Your service flows from His grace impart.
+
+CHORUS:
+Just be humble He will see you through
+Tho' mind-modest, unworthy you
+Just be humble He will see you through
+Be his vessel of grace, He'll see you through
+
+VERSE 3:
+Your success-leaning culture,
+Thinks faith is personal success.
+We serve not to earn God's approval,
+You are already in God's family.
+
+CHORUS:
+Just be humble He will see you through
+Tho' mind-modest, unworthy you
+Just be humble He will see you through
+Be his vessel of grace, He'll see you through`
+};
+
 const Home = () => {
-  const [song, setSong] = useState(null);
+  const [song, setSong] = useState(ORIGINAL_SONG);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [showOriginal, setShowOriginal] = useState(true);
 
   const generateSong = async () => {
     setLoading(true);
