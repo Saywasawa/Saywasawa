@@ -211,20 +211,30 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="mt-8 flex gap-4 justify-center">
+            <div className="mt-8 flex gap-4 justify-center flex-wrap">
+              {!showOriginal && (
+                <button
+                  onClick={viewOriginal}
+                  className="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+                >
+                  📖 View Original Version
+                </button>
+              )}
               <button
                 onClick={generateSong}
                 disabled={loading}
                 className="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 disabled:opacity-50"
               >
-                {loading ? "Generating..." : "🔄 Generate Another"}
+                {loading ? "Generating..." : showOriginal ? "🤖 Generate AI Version" : "🔄 Generate Another"}
               </button>
             </div>
 
             {/* Timestamp */}
-            <div className="mt-8 text-center text-sm text-gray-500">
-              Generated on {new Date(song.created_at).toLocaleString()}
-            </div>
+            {!showOriginal && song.created_at && (
+              <div className="mt-8 text-center text-sm text-gray-500">
+                Generated on {new Date(song.created_at).toLocaleString()}
+              </div>
+            )}
           </div>
         )}
 
