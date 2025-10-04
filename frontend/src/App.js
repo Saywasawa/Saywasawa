@@ -57,6 +57,7 @@ const Home = () => {
   const generateSong = async () => {
     setLoading(true);
     setError(null);
+    setShowOriginal(false);
     try {
       const response = await axios.post(`${API}/generate-song`, {
         theme: "Having A Mustard Seed-size Faith",
@@ -69,6 +70,11 @@ const Home = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const viewOriginal = () => {
+    setSong(ORIGINAL_SONG);
+    setShowOriginal(true);
   };
 
   const formatLyrics = (lyrics) => {
