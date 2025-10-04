@@ -36,6 +36,19 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class SongRequest(BaseModel):
+    theme: Optional[str] = "Having A Mustard Seed-size Faith"
+    style: Optional[str] = "Contemporary Worship"
+
+class Song(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    lyrics: str
+    theme: str
+    style: str
+    verse_reference: str = "Luke 17:5-6"
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
