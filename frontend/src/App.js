@@ -10,6 +10,7 @@ const ORIGINAL_SONG = {
   title: "Faith Like a Mustard Seed",
   style: "Contemporary Worship",
   verse_reference: "Luke 17:5-6",
+  author: "Unisah Conteh",
   lyrics: `TITLE: Faith Like a Mustard Seed
 
 VERSE 1: Faith Is Not About Feeling Adequate
