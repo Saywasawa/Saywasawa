@@ -198,6 +198,11 @@ const Home = () => {
                 <p className="text-amber-700 font-medium">
                   {song.style} • Based on {song.verse_reference}
                 </p>
+                {showOriginal && song.author && (
+                  <p className="text-gray-600 text-sm mt-1">
+                    Written by <span className="font-semibold text-amber-800">{song.author}</span>
+                  </p>
+                )}
                 {showOriginal && (
                   <span className="inline-block mt-2 px-3 py-1 bg-amber-100 text-amber-800 text-sm font-semibold rounded-full">
                     ✨ Original Version
