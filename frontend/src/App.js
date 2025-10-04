@@ -123,8 +123,8 @@ const Home = () => {
 
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-4 py-12">
-        {/* Hero Section */}
-        {!song && (
+        {/* Hero Section - Only show when no song is displayed */}
+        {false && (
           <div className="text-center mb-12">
             <div className="inline-block p-4 bg-amber-100 rounded-full mb-6">
               <svg 
